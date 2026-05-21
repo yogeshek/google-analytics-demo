@@ -57,13 +57,51 @@ To use with your own GA4 property:
 
 ## Local Development
 
-Simply open `index.html` in your browser, or serve via HTTP:
+### Method 1: Direct File Open
+Simply double-click `index.html` or open it directly in your browser.
 
-```bash
-python -m http.server 8000
-```
+### Method 2: HTTP Server (Recommended)
 
-Then visit `http://localhost:8000/`
+Using a local HTTP server provides a better testing environment and ensures Google Analytics works correctly.
+
+**Steps:**
+
+1. **Navigate to the project directory:**
+   ```bash
+   cd D:/projects/google-analytics-demo
+   ```
+
+2. **Start the Python HTTP server:**
+   ```bash
+   python -m http.server 8000
+   ```
+   
+   This command:
+   - Serves all files from the current directory
+   - Starts a web server on port 8000
+   - Automatically serves `index.html` when you visit the root URL
+   - Keeps running until you stop it (Ctrl+C)
+
+3. **Open your browser and visit:**
+   ```
+   http://localhost:8000/
+   ```
+   
+   The server automatically finds and serves `index.html`
+
+4. **Test the Google Analytics tracking:**
+   - Interact with products, buttons, and forms
+   - Watch the event log at the bottom of the page
+   - Check real-time events in your [Google Analytics dashboard](https://analytics.google.com)
+
+5. **Stop the server:**
+   - Press `Ctrl+C` in the terminal where the server is running
+
+**Why use a local server?**
+- Simulates a real web environment
+- Avoids CORS issues with certain features
+- Better matches how the page works when deployed
+- Some browsers restrict features when opening files directly
 
 ## License
 
